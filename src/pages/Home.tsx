@@ -11,7 +11,7 @@ export default function Home() {
     <div className="space-y-24 pb-20 overflow-hidden bg-[#F8F7F0] text-[#252A25]">
       
       {/* 1. HERO SECTION - MUTED GOLD THEME */}
-      <section className="relative pt-0 md:pt-6 pb-0 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="relative pt-0 md:pt-6 pb-0 px-[20px]">
         <div className="bg-gradient-to-b from-[#4e2e1c] via-[#56301e] to-[#512e1b] rounded-[2.5rem] px-6 pt-6 pb-[20px] sm:p-12 lg:p-16 xl:p-20 min-h-[515px] sm:min-h-[500px] lg:min-h-[560px] flex items-end sm:items-center text-[#F8F7F0] relative overflow-hidden shadow-2xl border border-[#B69A5A]/40">
           
           {/* Responsive Background Video Behind Text */}
