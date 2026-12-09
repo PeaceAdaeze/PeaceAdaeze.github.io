@@ -18,7 +18,7 @@ export default function Home() {
           <div className="absolute inset-0 -translate-x-[10px] z-0 overflow-hidden pointer-events-none">
             <div className="w-full h-full flex items-start justify-center md:justify-end scale-[1.32] origin-top md:scale-[1.32] lg:scale-[1.45] xl:scale-[1.52] md:origin-top-right">
               <video 
-                src="/assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4" 
+                src={`${import.meta.env.BASE_URL}assets/aistudio/VID-20261204-WA0006_f7dc0506.mp4`} 
                 autoPlay 
                 loop 
                 muted 
