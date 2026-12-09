@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Sprout, TrendingUp, Award, CheckCircle2, ArrowRight, ShieldCheck, Cpu } from 'lucide-react';
+import peaceGreenhouseImg from '../assets/images/peace_greenhouse_agronomy_1796820848321.jpg';
+import peaceInfluenceImg from '../assets/images/peace_agribusiness_influence_1796821696990.jpg';
 
 export default function Expertise() {
   const { division } = useParams();
@@ -69,9 +71,10 @@ export default function Expertise() {
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
               <img 
-                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1000" 
-                alt="Greenhouse Agronomy" 
-                className="w-full h-full object-cover opacity-90"
+                src={peaceGreenhouseImg} 
+                alt="Peace Adaeze inspecting pepper crops inside commercial greenhouse" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-95"
               />
             </div>
           </div>
@@ -179,9 +182,10 @@ export default function Expertise() {
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
               <img 
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1000" 
-                alt="Speaking and Influence" 
-                className="w-full h-full object-cover opacity-90"
+                src={peaceInfluenceImg} 
+                alt="Peace Adaeze leading a practical nursery training session in the greenhouse" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-95"
               />
             </div>
           </div>
