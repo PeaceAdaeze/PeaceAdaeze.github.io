@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Sprout, TrendingUp, Award, CheckCircle2, ArrowRight, ShieldCheck, Cpu } from 'lucide-react';
 import peaceGreenhouseImg from '../assets/images/peace_greenhouse_agronomy_1796820848321.jpg';
-import peaceInfluenceImg from '../assets/images/peace_agribusiness_influence_1796821696990.jpg';
+import peaceInfluenceImg from '../assets/images/peace_influence_red_focus_1796821847078.jpg';
 
 export default function Expertise() {
   const { division } = useParams();
