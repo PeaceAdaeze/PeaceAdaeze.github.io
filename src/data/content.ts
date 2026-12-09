@@ -1,0 +1,268 @@
+export interface Project {
+  id: string;
+  title: string;
+  category: 'Agricultural Projects' | 'Greenhouse Projects' | 'Open-Field Production' | 'Agribusiness Consulting' | 'Training & Mentorship' | 'Speaking & Media' | 'Impact Projects';
+  location: string;
+  overview: string;
+  challenge: string;
+  technicalApproach: string;
+  workUndertaken: string[];
+  results: string[];
+  image: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  category: 'Agribusiness' | 'Agronomy' | 'Purpose & Leadership' | 'Women Empowerment';
+  date: string;
+  readTime: string;
+  excerpt: string;
+  content: string;
+  author: string;
+  image: string;
+}
+
+export interface Book {
+  id: string;
+  title: string;
+  subtitle: string;
+  year: string;
+  description: string;
+  coverImage: string;
+  highlights: string[];
+}
+
+export const STATS = [
+  { label: 'Commercial Farms Consulted', value: '11+' },
+  { label: 'Benchmark Yield / Cycle', value: '1,800 kg' },
+  { label: 'Production Outcome Improvement', value: '80%+' },
+  { label: 'Farmers & Students Mentored', value: '300+' },
+  { label: 'Women & Youth Empowered', value: '1,000+' },
+  { label: 'Agribusinesses Advised', value: '50+' },
+  { label: 'LinkedIn Professional Network', value: '18K+' },
+  { label: 'Published Agribusiness Books', value: '4' },
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'greenhouse-expansion-ogun',
+    title: 'High-Tech Greenhouse Vegetable Expansion',
+    category: 'Greenhouse Projects',
+    location: 'Ogun State, Nigeria',
+    overview: 'Designed and superintended a multi-span greenhouse complex optimized for high-yield bell pepper and tomato production under controlled microclimates.',
+    challenge: 'High incidence of soil-borne pathogens and unpredictable rainfall patterns causing heavy post-harvest losses and depressed yields during wet seasons.',
+    technicalApproach: 'Implemented automated drip fertigation systems, coco-coir soilless substrates, and strict Integrated Pest Management (IPM) protocols combined with climate-smart shading.',
+    workUndertaken: [
+      'Site topography assessment and structural engineering supervision.',
+      'Formulation of custom hydroponic and fertigation nutrient schedules.',
+      'Training of local farm supervisors on microclimate regulation and pest scouting.',
+      'Establishment of rigorous quality control protocols from nursery seeding to harvest.'
+    ],
+    results: [
+      'Achieved a verified 1,800 kg benchmark yield per production cycle.',
+      'Reduced water and fertilizer wastage by 45% via precision fertigation.',
+      'Eliminated 90% of soil-borne disease incidence through soilless substrate transition.'
+    ],
+    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1000'
+  },
+  {
+    id: 'commercial-agribusiness-restructuring',
+    title: 'Commercial Agribusiness Value Chain Restructuring',
+    category: 'Agribusiness Consulting',
+    location: 'Lagos & Oyo State',
+    overview: 'Revitalized an underperforming integrated agricultural enterprise by introducing modern financial tracking, input optimization, and direct-to-market distribution models.',
+    challenge: 'Soaring operational overhead, high post-harvest decay rates, and poor profit margins despite robust physical crop production.',
+    technicalApproach: 'Conducted comprehensive audit of farm unit economics, restructured supply chain logistics, and forged institutional buyer off-take agreements.',
+    workUndertaken: [
+      'Financial performance audit and cost-benefit analysis across all crop divisions.',
+      'Implementation of digital inventory tracking and resource allocation dashboards.',
+      'Negotiation of premium off-take contracts with high-end supermarkets and food processors.'
+    ],
+    results: [
+      'Boosted operational profitability by 82% within 12 months.',
+      'Reduced post-harvest losses from 25% down to under 4%.',
+      'Secured stable institutional market access for 50+ smallholder outgrowers.'
+    ],
+    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=1000'
+  },
+  {
+    id: 'youth-agripreneurship-masterclass',
+    title: 'Agripreneurship & Wealth Creation Bootcamp',
+    category: 'Training & Mentorship',
+    location: 'Pan-African Virtual & Hybrid',
+    overview: 'A flagship capacity-building initiative equipping young agronomists and agripreneurs with practical skills in crop science, farm economics, and digital marketing.',
+    challenge: 'Lack of practical, bankable agricultural skills among agricultural graduates leading to low venture survival rates.',
+    technicalApproach: 'Blended rigorous agrotechnical training with hands-on business modeling, capital acquisition strategies, and mentorship circles.',
+    workUndertaken: [
+      'Developed 12-module comprehensive agribusiness curriculum.',
+      'Hosted intensive live masterclasses and greenhouse field practicums.',
+      'Created seed-grant pitching competitions for top graduate ventures.'
+    ],
+    results: [
+      'Trained over 100+ farmers and mentored 200+ agricultural students.',
+      'Launched 24 viable youth-led agribusiness startups across West Africa.',
+      'Awarded $15,000 in aggregate micro-grants to outstanding trainees.'
+    ],
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1000'
+  },
+  {
+    id: 'bank-of-a-woman-initiative',
+    title: 'B.A.N.K. of A Woman Financial Literacy & Empowerment',
+    category: 'Impact Projects',
+    location: 'Community Grassroots, Nigeria',
+    overview: 'Empowering grassroots women and female micro-entrepreneurs with financial literacy, cooperative savings models, and agricultural value-addition skills.',
+    challenge: 'Financial exclusion and limited access to capital for rural women leading to perpetual subsistence poverty.',
+    technicalApproach: 'Establishing community-based financial literacy circles, micro-enterprise bookkeeping training, and value addition workshops (cassava, plantain, and vegetable processing).',
+    workUndertaken: [
+      'Trained 1,000+ women in foundational money management and credit utilization.',
+      'Facilitated cooperative clusters for bulk input purchase and collective marketing.',
+      'Provided direct mentorship on home-based agro-processing businesses.'
+    ],
+    results: [
+      'Over 1,000 females successfully graduated from empowerment tracks.',
+      'Facilitated N20M+ in cooperative savings and micro-credit disbursements.',
+      'Sparked 140+ sustainable community micro-enterprises.'
+    ],
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1000'
+  }
+];
+
+export const ARTICLES: Article[] = [
+  {
+    id: 'future-of-greenhouse-farming-africa',
+    title: 'The Future of Greenhouse Farming & Protected Agriculture in Africa',
+    category: 'Agronomy',
+    date: 'October 14, 2026',
+    readTime: '6 min read',
+    excerpt: 'How controlled-environment agriculture is revolutionizing food security, climate resilience, and year-round commercial profitability across sub-Saharan Africa.',
+    author: 'Peace Adaeze',
+    image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&q=80&w=1000',
+    content: `Agriculture in Africa is undergoing a profound structural renaissance. For decades, farmers have contended with the unpredictable vagaries of climate change—erratic rainfall, prolonged droughts, and unseasonal pest outbreaks. In this climate of uncertainty, greenhouse production and protected agriculture emerge not merely as technological luxuries, but as economic imperatives.
+
+By isolating the crop production cycle from external climatic shocks, greenhouse technology enables precision farming. Growers can control relative humidity, ambient temperature, irrigation timing, and nutrient delivery down to the milligram. 
+
+### Key Pillars of Protected Agriculture Success
+1. **Substrate Selection**: Transitioning from degraded native soils to sterile, high-aeration media such as coco-coir eliminates soil-borne nematodes and soil fungi.
+2. **Precision Fertigation**: Delivering exact elemental formulations (Nitrogen, Phosphorus, Potassium, Calcium, Magnesium, and micro-nutrients) directly to the root zone via automated drip emitters.
+3. **Integrated Pest Management (IPM)**: Utilizing biological controls, yellow sticky traps, and prophylactic botanical sprays before pest populations reach economic injury levels.
+
+As African agribusinesses embrace these high-yield systems, we are moving past subsistence farming toward a robust, bankable agricultural sector capable of feeding millions with export-grade produce.`
+  },
+  {
+    id: 'monetizing-agribusiness-beyond-farmgate',
+    title: 'Monetizing Agribusiness: Moving Beyond Raw Production to Value Addition',
+    category: 'Agribusiness',
+    date: 'September 28, 2026',
+    readTime: '8 min read',
+    excerpt: 'Why selling raw farm produce keeps farmers poor, and how strategic value addition, branding, and packaging unlock exponential revenue growth.',
+    author: 'Peace Adaeze',
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000',
+    content: `One of the greatest tragedies in African agriculture is the "farmgate dump"—where farmers harvest pristine tomatoes, peppers, or grains and sell them raw at rock-bottom prices because they lack storage or processing infrastructure.
+
+Value addition is the bridge between agricultural labor and generational wealth. When you transform raw cassava into packaged garri or high-quality flour, when you process fresh fruits into shelf-stable purées or natural snacks, you capture the multiplier effect of agro-processing.
+
+### Steps to Build a Profitable Value-Chain Brand
+* **Identify Market Gaps**: Do not produce what you like; produce what the market is desperately crying out for.
+* **Invest in Packaging**: People eat with their eyes first. Professional labeling, food-grade vacuum sealing, and transparent branding immediately command 3x higher price points.
+* **Establish Traceability**: Modern consumers demand to know the origin, safety certifications, and nutritional profile of their food.`
+  },
+  {
+    id: 'discovering-purpose-in-agripreneurship',
+    title: 'Rooted & Resilient: Discovering Your Ultimate Purpose Through Agriculture',
+    category: 'Purpose & Leadership',
+    date: 'August 19, 2026',
+    readTime: '5 min read',
+    excerpt: 'Agriculture is more than dirt and seeds—it is a profound metaphor for human development, patience, intentional cultivation, and generational impact.',
+    author: 'Peace Adaeze',
+    image: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&q=80&w=1000',
+    content: `When you plant a seed in the soil, nothing happens immediately. For days or even weeks, the seed undergoes silent, unseen decomposition and root formation beneath the dark earth. To the untrained eye, nothing is happening.
+
+Yet, this hidden season is the most critical phase of growth.
+
+Human purpose and entrepreneurial success operate on the exact same agricultural laws. We live in an era of microwave expectations—everyone wants a harvest without enduring the planting, weeding, and patient nurturing seasons. 
+
+As an agronomist and purpose advocate, I have learned that true fulfillment comes when you align your professional gifting with solving real human problems. When you water your mind daily with knowledge, pull out the weeds of self-doubt, and stand resilient against economic storms, your harvest is not just guaranteed—it is abundant.`
+  }
+];
+
+export const BOOKS: Book[] = [
+  {
+    id: 'the-agripreneur-blueprint',
+    title: 'The Agripreneur Blueprint',
+    subtitle: 'From Dirt to Dollars: Building a Profitable Agricultural Enterprise',
+    year: '2024',
+    description: 'A comprehensive handbook for modern farmers and agricultural investors looking to transition from subsistence farming to high-margin commercial agribusiness.',
+    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800',
+    highlights: ['Farm unit economics', 'Greenhouse setup guides', 'Off-take contract negotiations', 'Risk mitigation strategies']
+  },
+  {
+    id: 'greenhouse-mastery-handbook',
+    title: 'Greenhouse Mastery',
+    subtitle: 'Advanced Protected Agriculture & Fertigation Protocols',
+    year: '2023',
+    description: 'An authoritative technical guide on tropical greenhouse design, microclimate regulation, soilless cultivation, and precise nutrient management.',
+    coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=800',
+    highlights: ['Drip irrigation design', 'EC and pH calibration', 'Disease & pest prevention', 'Yield optimization formulas']
+  },
+  {
+    id: 'rooted-in-purpose',
+    title: 'Rooted in Purpose',
+    subtitle: 'Unlocking Your True Potential and Living an Intentional Life',
+    year: '2022',
+    description: 'An inspiring personal development guide empowering readers to break free from limiting beliefs, discover their core identity, and build a lasting legacy.',
+    coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800',
+    highlights: ['Identity discovery frameworks', 'Overcoming impostor syndrome', 'Goal setting & execution', 'Leadership principles']
+  },
+  {
+    id: 'women-who-cultivate',
+    title: 'Women Who Cultivate',
+    subtitle: 'Financial Independence & Leadership for Female Agripreneurs',
+    year: '2025',
+    description: 'Celebrating and empowering women in agriculture with practical frameworks for financial literacy, cooperative farming, and enterprise scaling.',
+    coverImage: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=800',
+    highlights: ['Cooperative management', 'Access to agricultural grants', 'Work-life integration', 'Scaling micro-farms']
+  }
+];
+
+export const KALONE_PRODUCTS = [
+  {
+    id: 'kalone-premium-garri',
+    name: 'Kaloné Premium Vitamin-A Garri',
+    category: 'Value-Added Grains',
+    description: 'Crisp, hygienically processed, vitamin-enriched yellow garri packaged in moisture-proof, export-ready packs.',
+    image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'kalone-organic-vegetables',
+    name: 'Kaloné Greenhouse Fresh Produce',
+    category: 'Fresh Vegetables',
+    description: 'Pesticide-free bell peppers, vine tomatoes, and cucumbers harvested at peak ripeness from our managed greenhouses.',
+    image: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'kalone-agro-spices',
+    name: 'Kaloné Natural Agro-Spices & Flour',
+    category: 'Processed Foods',
+    description: 'Pure, stone-milled plantain and cassava flour processed under strict ISO-grade hygiene standards.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800'
+  }
+];
+
+export const BANK_PROGRAMMES = [
+  {
+    title: 'Agri-Sisters Financial Literacy Circle',
+    description: 'Quarterly financial bootcamps teaching rural and urban women bookkeeping, micro-savings, and credit management.',
+    reach: '650+ Women Trained'
+  },
+  {
+    title: 'Girls in GreenTech STEM & Agriculture',
+    description: 'Inspiring secondary school girls to embrace agricultural technology, hydroponics, and modern biotechnology.',
+    reach: '350+ Students Reached'
+  },
+  {
+    title: 'Agro-Processing Cooperative Hub',
+    description: 'Equipping women with commercial food processing machinery and market linkages to convert raw harvest into high-value consumer goods.',
+    reach: '12 Active Cooperatives'
+  }
+];
