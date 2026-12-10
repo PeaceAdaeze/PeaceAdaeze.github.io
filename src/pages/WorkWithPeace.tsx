@@ -21,6 +21,14 @@ export default function WorkWithPeace() {
     }
   };
 
+  const handleSelectPathway = (title: string) => {
+    setFormData({ ...formData, engagementType: title });
+    const formElement = document.getElementById('enquiry-form');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const pathways = [
     { title: 'Agronomic Consulting', icon: Sprout, desc: 'Greenhouse setup, hydroponics, drip fertigation, and crop health supervision.' },
     { title: 'Agribusiness Consulting', icon: TrendingUp, desc: 'Farm monetization, financial modeling, unit economics, and value addition.' },
@@ -55,7 +63,7 @@ export default function WorkWithPeace() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <h2 className="font-serif text-3xl font-bold text-white">Select Your Engagement Pathway</h2>
-          <p className="text-sm text-zinc-400">Click any option to pre-select it in the enquiry form below.</p>
+          <p className="text-sm text-zinc-400">Click any option to pre-select it and jump straight to the enquiry form below.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -65,7 +73,7 @@ export default function WorkWithPeace() {
             return (
               <div 
                 key={idx}
-                onClick={() => setFormData({ ...formData, engagementType: path.title })}
+                onClick={() => handleSelectPathway(path.title)}
                 className={`p-6 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected 
                     ? 'bg-[#18181B] text-white border-[#D4AF37] shadow-2xl scale-[1.02]' 
@@ -94,7 +102,7 @@ export default function WorkWithPeace() {
       </section>
 
       {/* Enquiry Form */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="enquiry-form" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="bg-[#18181B] text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-white/15">
           <div className="space-y-3 mb-8 text-center">
             <span className="text-[#D4AF37] text-xs font-semibold uppercase tracking-widest block">Direct Submission</span>
