@@ -236,11 +236,12 @@ export default function Home() {
 
             {/* B.A.N.K. of A Woman */}
             <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-[#1E201E]/10 flex flex-col justify-between">
-              <div className="relative h-48">
+              <div className="relative h-48 bg-white p-3 flex items-center justify-center">
                 <img 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" 
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/IMG-20261210-WA0063_2edae5af.jpg`} 
                   alt="B.A.N.K. of A Woman" 
-                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E201E]/95 via-transparent to-transparent flex items-end p-4">
                   <span className="bg-[#B69A5A] text-[#1E201E] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
