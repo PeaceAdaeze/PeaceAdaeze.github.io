@@ -275,19 +275,44 @@ export default function Insights() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className={`w-full md:w-5/12 shrink-0 h-52 sm:h-64 md:h-auto relative overflow-hidden ${activeBook.coverFit === 'contain' ? 'bg-white p-6 flex items-center justify-center' : 'bg-[#121212]'}`}>
+            <div className={`w-full md:w-5/12 shrink-0 h-52 sm:h-64 md:h-auto relative overflow-hidden ${activeBook.coverFit === 'contain' ? 'bg-white p-6 flex items-center justify-center' : 'bg-[#121212] md:flex md:items-center md:justify-center'}`}>
               <img 
                 src={activeBook.coverImage} 
                 alt={activeBook.title} 
                 referrerPolicy="no-referrer"
                 className={`w-full h-full md:hidden ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
               />
-              <img 
-                src={activeBook.modalCoverImage || activeBook.coverImage} 
-                alt={activeBook.title} 
-                referrerPolicy="no-referrer"
-                className={`hidden md:block w-full h-full ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
-              />
+              {activeBook.modalCoverImage ? (
+                <img 
+                  src={activeBook.modalCoverImage} 
+                  alt={activeBook.title} 
+                  referrerPolicy="no-referrer"
+                  className="hidden md:block w-full h-full object-cover object-center"
+                />
+              ) : activeBook.coverFit === 'contain' ? (
+                <img 
+                  src={activeBook.coverImage} 
+                  alt={activeBook.title} 
+                  referrerPolicy="no-referrer"
+                  className="hidden md:block w-full h-full object-contain object-center max-h-80"
+                />
+              ) : (
+                <>
+                  <img 
+                    src={activeBook.coverImage} 
+                    alt="" 
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    className="hidden md:block absolute inset-0 w-full h-full object-cover object-center blur-2xl scale-110 opacity-50"
+                  />
+                  <img 
+                    src={activeBook.coverImage} 
+                    alt={activeBook.title} 
+                    referrerPolicy="no-referrer"
+                    className="hidden md:block relative z-[1] w-full h-full object-contain object-center p-3"
+                  />
+                </>
+              )}
             </div>
 
             <div className="w-full md:w-7/12 flex-1 overflow-y-auto p-6 sm:p-8 space-y-5">

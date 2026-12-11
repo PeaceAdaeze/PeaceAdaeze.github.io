@@ -3,6 +3,7 @@ import nurseryProductionImg from '../assets/images/nursery_production_management
 import commercialAgribusinessImg from '../assets/images/commercial_agribusiness_harvest_1797006809478.jpg';
 import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
 import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
+import atmModelVerticalImg from '../assets/images/atm_model_vertical_1797023957914.jpg';
 
 export interface Project {
   id: string;
@@ -223,6 +224,32 @@ As an agronomist and purpose advocate, I have learned that true fulfillment come
 
 export const BOOKS: Book[] = [
   {
+    id: 'applying-the-atm-model-to-agriculture',
+    title: 'Applying the ATM Model to Agriculture',
+    subtitle: 'The ATM (Anytime Money) Model & Idea Generation Guide for Consistent Agribusiness Income',
+    year: '2025',
+    description: 'Stop relying on guesswork or seasonal luck. Learn the ATM (Anytime Money) Model and validation system used by top agripreneurs to build consistent, multi-stream agricultural income.',
+    fullCopy: `Are you tired of seeing other agripreneurs make money while your farm or agribusiness struggles to grow? Most people in agriculture focus on the "ATM machine" but completely ignore the ATM model that builds consistent, long-term income.
+
+ATM = Anytime Money Model. It is not about a machine—it is a proven business system designed to generate income consistently, not occasionally.
+
+Whether you are just starting out or looking to scale, The ATM Model & Idea Generation is your practical blueprint to thinking like a high-performing agripreneur—helping you spot profitable opportunities across crops, livestock, and fisheries without relying on luck or guesswork.
+
+This package consists of:
+📍 A Complete Book
+📍 A Validation Checklist`,
+    coverImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_nhwb8unhwb8unhwb__1__f670a572.jpeg`,
+    modalCoverImage: atmModelVerticalImg,
+    orderUrl: 'https://selar.com/the_atm_model',
+    highlights: [
+      'Generate Profitable Agribusiness Ideas across crops, livestock, fisheries, and more',
+      'Apply the ATM Model framework to turn ideas into multiple income streams',
+      'Avoid Common Mistakes and stop wasting time on unprofitable ventures',
+      'Scale Your Business Fast into a consistent, income-generating system',
+      'Includes the Complete Book + Practical Validation Checklist'
+    ]
+  },
+  {
     id: 'agricultural-content-monetization-blueprint',
     title: 'Agricultural Content Monetization Blueprint',
     subtitle: 'Turn Agricultural Knowledge and Content into Income-Producing Offers',
@@ -269,15 +296,6 @@ Get ready to see agriculture not as a single lane, but as an entire ecosystem of
       'Practical steps and action plans to choose your ideal entry point based on skills, resources & location',
       'Real-world strategies on branding, value addition & building a sustainable wealth pathway plan'
     ]
-  },
-  {
-    id: 'rooted-in-purpose',
-    title: 'Rooted in Purpose',
-    subtitle: 'Unlocking Your True Potential and Living an Intentional Life',
-    year: '2022',
-    description: 'An inspiring personal development guide empowering readers to break free from limiting beliefs, discover their core identity, and build a lasting legacy.',
-    coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800',
-    highlights: ['Identity discovery frameworks', 'Overcoming impostor syndrome', 'Goal setting & execution', 'Leadership principles']
   },
   {
     id: 'women-who-cultivate',
