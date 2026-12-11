@@ -138,7 +138,7 @@ export default function About() {
                 <h3 className="font-serif text-xl font-bold text-white">Senior Agronomist & Greenhouse Production Consultant</h3>
                 <p className="text-xs text-[#D4AF37] font-semibold">Multiple Commercial Farms</p>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  Consulted on 11+ commercial farm developments. Designed automated drip fertigation and hydroponic systems, achieving benchmark yields of 1,800 kg per production cycle with 80%+ yield improvements.
+                  Consulted on 11+ commercial farm developments. Designed automated drip fertigation and hydroponic systems, achieving 1,800 kg per 10 by 30 meters greenhouse benchmark yields per production cycle with 80%+ yield improvements.
                 </p>
               </div>
             </div>

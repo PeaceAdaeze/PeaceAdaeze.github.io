@@ -61,7 +61,7 @@ export default function BankOfAWoman() {
               <span className="font-serif text-3xl font-bold text-[#D4AF37]">
                 <AnimatedCounter value="1,000+" />
               </span>
-              <span className="text-xs text-zinc-400 uppercase tracking-wider block">Women & Youth Empowered</span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider block">Women & Youth Mentored</span>
             </div>
             <div className="bg-[#121212] p-6 rounded-2xl shadow-2xl border border-white/10 space-y-1">
               <span className="font-serif text-3xl font-bold text-[#D4AF37]">

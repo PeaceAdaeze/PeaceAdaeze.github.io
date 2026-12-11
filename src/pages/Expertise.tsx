@@ -58,7 +58,7 @@ export default function Expertise() {
                 <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-sm text-white">Crop Nutrition & Fertigation Protocols</h4>
-                  <p className="text-xs text-zinc-400">Precise EC/pH calibration and elemental fertilizer schedules achieving 1,800 kg benchmark yields.</p>
+                  <p className="text-xs text-zinc-400">Precise EC/pH calibration and elemental fertilizer schedules achieving 1,800 kg per 10 by 30 meters greenhouse benchmark yields.</p>
                 </div>
               </div>
             </div>

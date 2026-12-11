@@ -37,12 +37,9 @@ export default function Home() {
                 <span className="italic font-normal text-[#B69A5A]">Anyaeriuba</span>
               </h1>
 
-              <div className="!mt-[8px] sm:!mt-6 space-y-2 sm:space-y-3 text-justify sm:text-left text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed md:max-w-[435px] lg:max-w-[730px] drop-shadow">
+              <div className="!mt-[8px] sm:!mt-6 text-justify sm:text-left text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed md:max-w-[435px] lg:max-w-[730px] drop-shadow">
                 <p>
                   I am Peace Adaeze Anyaeriuba — an agronomist, agribusiness consultant, agricultural monetisation strategist, entrepreneur, and purpose discovery advocate. I am the CEO of Kaloné Foods and founder of B.A.N.K. of a Woman Global Initiative.
-                </p>
-                <p>
-                  Through agriculture, business strategy, purpose discovery, and monetisation, I help individuals and businesses recognise their potential, identify opportunities, build sustainable ventures, and transform knowledge and purpose into measurable value.
                 </p>
               </div>
 
@@ -109,11 +106,11 @@ export default function Home() {
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1E201E]">Agronomy & Consulting</h3>
               <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Specialized in greenhouse vegetable production, hydroponics, fertigation scheduling, and integrated pest management (IPM) achieving 1,800 kg benchmark yields.
+                Specialized in greenhouse vegetable production, hydroponics, fertigation scheduling, and integrated pest management (IPM) achieving 1,800 kg per 10 by 30 meters greenhouse benchmark yields.
               </p>
               <ul className="space-y-2 text-xs text-zinc-700 pt-2 border-t border-gray-100">
-                <li className="flex items-center gap-2">✓ Greenhouse Design & Setup</li>
-                <li className="flex items-center gap-2">✓ Soil-less Substrates & Drip Systems</li>
+                <li className="flex items-center gap-2">✓ Soilless Farming, Greenhouse and Nursery Design</li>
+                <li className="flex items-center gap-2">✓ Integrated Pest Management Practices (IPM)</li>
                 <li className="flex items-center gap-2">✓ Crop Health & Yield Optimization</li>
               </ul>
             </div>

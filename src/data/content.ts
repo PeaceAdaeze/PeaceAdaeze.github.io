@@ -43,10 +43,10 @@ export interface Book {
 
 export const STATS = [
   { label: 'Commercial Farms Consulted', value: '11+' },
-  { label: 'Benchmark Yield / Cycle', value: '1,800 kg' },
+  { label: 'Benchmark Yield / 10×30m Greenhouse', value: '1,800 kg' },
   { label: 'Production Outcome Improvement', value: '80%+' },
-  { label: 'Farmers & Students Mentored', value: '300+' },
-  { label: 'Women & Youth Empowered', value: '1,000+' },
+  { label: 'Farmers & Agricultural Students Mentored', value: '500+' },
+  { label: 'Women & Youth Mentored', value: '1,000+' },
   { label: 'Agribusinesses Advised', value: '50+' },
   { label: 'LinkedIn Professional Network', value: '18K+' },
   { label: 'Published Agribusiness Books', value: '8' },
@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
       'Establishment of rigorous quality control protocols from nursery seeding to harvest.'
     ],
     results: [
-      'Achieved a verified 1,800 kg benchmark yield per production cycle.',
+      'Achieved a verified 1,800 kg per 10 by 30 meters greenhouse benchmark yield per production cycle.',
       'Reduced water and fertilizer wastage by 45% via precision fertigation.',
       'Eliminated 90% of soil-borne disease incidence through soilless substrate transition.'
     ],
@@ -131,7 +131,7 @@ export const PROJECTS: Project[] = [
       'Created seed-grant pitching competitions for top graduate ventures.'
     ],
     results: [
-      'Trained over 100+ farmers and mentored 200+ agricultural students.',
+      'Trained and mentored over 500+ farmers and agricultural students.',
       'Launched 24 viable youth-led agribusiness startups across West Africa.',
       'Awarded $15,000 in aggregate micro-grants to outstanding trainees.'
     ],
