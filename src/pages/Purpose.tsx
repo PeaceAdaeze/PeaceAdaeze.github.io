@@ -53,9 +53,10 @@ export default function Purpose() {
           <div className="lg:col-span-6">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 aspect-[4/3] bg-[#18181B]">
               <img 
-                src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&q=80&w=1000" 
-                alt="Purpose & Growth" 
-                className="w-full h-full object-cover opacity-90"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_hps6sqhps6sqhps6__1__2e6e15b5.jpeg`} 
+                alt="Peace Adaeze speaking on Purpose & Self-Discovery" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center opacity-95"
               />
             </div>
           </div>

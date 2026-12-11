@@ -37,9 +37,14 @@ export default function Home() {
                 <span className="italic font-normal text-[#B69A5A]">Anyaeriuba</span>
               </h1>
 
-              <p className="!mt-[8px] sm:!mt-6 text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed md:max-w-[435px] lg:max-w-[730px] drop-shadow">
-                I am Peace Adaeze Anyaeriuba — an agricultural scientist, greenhouse production specialist, CEO of Kaloné Food, and founder of the B.A.N.K. of A Woman Global Initiative. I bridge modern agricultural science, commercial monetization, and human purpose.
-              </p>
+              <div className="!mt-[8px] sm:!mt-6 space-y-2 sm:space-y-3 text-justify sm:text-left text-xs sm:text-base text-[#F8F7F0]/90 leading-[1.42] sm:leading-relaxed md:max-w-[435px] lg:max-w-[730px] drop-shadow">
+                <p>
+                  I am Peace Adaeze Anyaeriuba — an agronomist, agribusiness consultant, agricultural monetisation strategist, entrepreneur, and purpose discovery advocate. I am the CEO of Kaloné Foods and founder of B.A.N.K. of a Woman Global Initiative.
+                </p>
+                <p>
+                  Through agriculture, business strategy, purpose discovery, and monetisation, I help individuals and businesses recognise their potential, identify opportunities, build sustainable ventures, and transform knowledge and purpose into measurable value.
+                </p>
+              </div>
 
               {/* Pill Outline Buttons */}
               <div className="-mx-6 px-3 sm:mx-0 sm:px-0 !mt-[20px] sm:!mt-6 sm:pt-4 flex flex-nowrap items-center justify-evenly sm:justify-start gap-0 sm:gap-4 md:gap-5 lg:gap-6">
@@ -114,7 +119,7 @@ export default function Home() {
             </div>
             <div className="pt-6">
               <Link to="/expertise/agronomy" className="text-xs font-semibold text-[#1E201E] flex items-center gap-1 group-hover:text-[#B69A5A] transition-colors">
-                Explore Agronomy Division <ArrowRight className="w-4 h-4" />
+                Explore Agronomy & Consulting <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -137,7 +142,7 @@ export default function Home() {
             </div>
             <div className="pt-6">
               <Link to="/expertise/agribusiness" className="text-xs font-semibold text-[#1E201E] flex items-center gap-1 group-hover:text-[#B69A5A] transition-colors">
-                Explore Agribusiness Division <ArrowRight className="w-4 h-4" />
+                Explore Agribusiness & Monetization <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -150,7 +155,7 @@ export default function Home() {
               </div>
               <h3 className="font-serif text-xl font-bold text-[#1E201E]">Influence & Education</h3>
               <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Author of 4 agribusiness books, keynoter, and digital thought leader reaching an engaged network of 18,000+ professionals and youth.
+                Author of 8 agribusiness books, keynoter, and digital thought leader reaching an engaged network of 18,000+ professionals and youth.
               </p>
               <ul className="space-y-2 text-xs text-zinc-700 pt-2 border-t border-gray-100">
                 <li className="flex items-center gap-2">✓ Keynote Speaking & Masterclasses</li>
@@ -160,7 +165,7 @@ export default function Home() {
             </div>
             <div className="pt-6">
               <Link to="/expertise/influence" className="text-xs font-semibold text-[#1E201E] flex items-center gap-1 group-hover:text-[#B69A5A] transition-colors">
-                Explore Influence Division <ArrowRight className="w-4 h-4" />
+                Explore Influence & Education <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -213,9 +218,10 @@ export default function Home() {
             <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-[#1E201E]/10 flex flex-col justify-between">
               <div className="relative h-48">
                 <img 
-                  src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&q=80&w=800" 
-                  alt="Purpose" 
-                  className="w-full h-full object-cover"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_hps6sqhps6sqhps6__1__2e6e15b5.jpeg`} 
+                  alt="Peace Adaeze speaking on Purpose & Self-Discovery" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[center_20%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E201E]/95 via-transparent to-transparent flex items-end p-4">
                   <span className="bg-[#B69A5A] text-[#1E201E] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
@@ -291,7 +297,8 @@ export default function Home() {
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover ${project.imagePosition || 'object-center'} group-hover:scale-105 transition-transform duration-500`}
                 />
                 <div className="absolute top-4 left-4">
                   <span className="bg-[#1E201E] text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
@@ -343,11 +350,12 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {BOOKS.map((book) => (
               <div key={book.id} className="bg-[#2A2E2A] rounded-2xl overflow-hidden shadow-2xl border border-[#B69A5A]/30 flex flex-col justify-between group">
-                <div className="relative h-60 overflow-hidden">
+                <div className={`relative h-60 overflow-hidden ${book.coverFit === 'contain' ? 'bg-white p-3 flex items-center justify-center' : ''}`}>
                   <img 
                     src={book.coverImage} 
                     alt={book.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full ${book.coverFit === 'contain' ? 'object-contain object-center' : 'object-cover opacity-90'} group-hover:scale-105 transition-transform duration-500`}
                   />
                   <div className="absolute top-3 right-3 bg-[#1E201E] text-[#B69A5A] text-xs font-bold px-2.5 py-1 rounded-md border border-[#B69A5A]/40">
                     {book.year}
@@ -358,9 +366,12 @@ export default function Home() {
                     <h3 className="font-serif text-lg font-bold text-white">{book.title}</h3>
                     <p className="text-xs text-[#B69A5A] font-medium">{book.subtitle}</p>
                   </div>
-                  <p className="text-xs text-zinc-300 line-clamp-2">{book.description}</p>
-                  <Link to="/insights#books" className="text-xs font-semibold text-[#B69A5A] hover:underline flex items-center gap-1 pt-2">
-                    Order / Learn More <ArrowRight className="w-3.5 h-3.5" />
+                  <p className="text-xs text-zinc-300 line-clamp-3">{book.description}</p>
+                  <Link 
+                    to={`/insights?book=${book.id}#books`} 
+                    className="text-xs font-semibold text-[#B69A5A] hover:underline flex items-center gap-1 pt-2"
+                  >
+                    Learn More <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

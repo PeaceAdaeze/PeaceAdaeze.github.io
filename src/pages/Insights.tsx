@@ -1,12 +1,38 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { BookOpen, Search, ArrowRight, X, Calendar, Clock, User, ShieldCheck } from 'lucide-react';
-import { ARTICLES, BOOKS, Article } from '../data/content';
+import { useState, useEffect } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { BookOpen, Search, ArrowRight, X, Calendar, Clock, User, ShieldCheck, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ARTICLES, BOOKS, Article, Book } from '../data/content';
 
 export default function Insights() {
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+  const [activeBook, setActiveBook] = useState<Book | null>(null);
+
+  const selectedBookId = searchParams.get('book');
+
+  useEffect(() => {
+    if (selectedBookId) {
+      const matchedBook = BOOKS.find((b) => b.id === selectedBookId);
+      if (matchedBook) {
+        setActiveBook(matchedBook);
+      }
+    }
+    if (location.hash === '#books' || selectedBookId) {
+      document.getElementById('books')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [location.hash, selectedBookId]);
+
+  const handleCloseBookModal = () => {
+    setActiveBook(null);
+    if (searchParams.has('book')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('book');
+      setSearchParams(next, { replace: true });
+    }
+  };
 
   const categories = ['All', 'Agronomy', 'Agribusiness', 'Purpose & Leadership'];
 
@@ -130,12 +156,16 @@ export default function Insights() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {BOOKS.map((book) => (
-              <div key={book.id} className="bg-[#18181B] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col justify-between">
-                <div className="relative h-60 overflow-hidden">
+              <div key={book.id} className="bg-[#18181B] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col justify-between group hover:border-[#D4AF37]/40 transition-all">
+                <div 
+                  onClick={() => setActiveBook(book)}
+                  className={`relative h-60 overflow-hidden cursor-pointer ${book.coverFit === 'contain' ? 'bg-white p-3 flex items-center justify-center' : ''}`}
+                >
                   <img 
                     src={book.coverImage} 
                     alt={book.title} 
-                    className="w-full h-full object-cover opacity-90"
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full ${book.coverFit === 'contain' ? 'object-contain object-center' : 'object-cover opacity-90'} group-hover:scale-105 transition-transform duration-500`}
                   />
                   <div className="absolute top-3 right-3 bg-[#121212] text-[#D4AF37] text-xs font-bold px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
                     {book.year}
@@ -143,13 +173,38 @@ export default function Insights() {
                 </div>
                 <div className="p-6 space-y-3 flex-grow flex flex-col justify-between">
                   <div className="space-y-1">
-                    <h3 className="font-serif text-lg font-bold text-white">{book.title}</h3>
+                    <h3 
+                      onClick={() => setActiveBook(book)}
+                      className="font-serif text-lg font-bold text-white cursor-pointer hover:text-[#D4AF37] transition-colors"
+                    >
+                      {book.title}
+                    </h3>
                     <p className="text-xs text-[#D4AF37] font-medium">{book.subtitle}</p>
                   </div>
-                  <p className="text-xs text-zinc-400">{book.description}</p>
-                  <Link to="/work-with-peace" className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-1 pt-2">
-                    Order Book Copy <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{book.description}</p>
+                  <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                    {book.orderUrl ? (
+                      <a 
+                        href={book.orderUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-[#D4AF37] hover:underline inline-flex items-center gap-1"
+                      >
+                        Order Book Copy <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <Link to="/work-with-peace" className="text-xs font-semibold text-[#D4AF37] hover:underline inline-flex items-center gap-1">
+                        Order Book Copy <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setActiveBook(book)}
+                      className="text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+                    >
+                      Details
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -204,6 +259,85 @@ export default function Insights() {
               </div>
             </div>
 
+          </div>
+        </div>
+      )}
+
+      {/* Book Details Modal */}
+      {activeBook && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
+          <div className="bg-[#18181B] text-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-white/25 relative flex flex-col md:flex-row">
+            <button 
+              onClick={handleCloseBookModal}
+              className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black/75 text-white transition-colors z-20"
+              aria-label="Close book details"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className={`w-full md:w-5/12 shrink-0 h-52 sm:h-64 md:h-auto relative overflow-hidden ${activeBook.coverFit === 'contain' ? 'bg-white p-6 flex items-center justify-center' : 'bg-[#121212]'}`}>
+              <img 
+                src={activeBook.coverImage} 
+                alt={activeBook.title} 
+                referrerPolicy="no-referrer"
+                className={`w-full h-full ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
+              />
+            </div>
+
+            <div className="w-full md:w-7/12 flex-1 overflow-y-auto p-6 sm:p-8 space-y-5">
+              <div className="space-y-1.5 pr-8">
+                <span className="inline-block bg-[#121212] text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-md border border-[#D4AF37]/30">
+                  {activeBook.year} Edition
+                </span>
+                <h2 className="font-serif text-2xl font-bold text-white pt-1">{activeBook.title}</h2>
+                <p className="text-xs sm:text-sm text-[#D4AF37] font-medium">{activeBook.subtitle}</p>
+              </div>
+
+              <div className="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+                {activeBook.fullCopy || activeBook.description}
+              </div>
+
+              <div className="space-y-2.5 pt-2 border-t border-white/10">
+                <h4 className="font-serif text-sm font-bold text-[#D4AF37] uppercase tracking-wider">
+                  Inside, You Will Learn How To
+                </h4>
+                <ul className="space-y-2">
+                  {activeBook.highlights.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
+                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                {activeBook.orderUrl ? (
+                  <a 
+                    href={activeBook.orderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
+                  >
+                    Order Book Copy <ExternalLink className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link 
+                    to="/work-with-peace"
+                    onClick={handleCloseBookModal}
+                    className="bg-[#D4AF37] hover:bg-[#C5A059] text-[#121212] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-xl transition-colors"
+                  >
+                    Order Book Copy <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+                <button 
+                  onClick={handleCloseBookModal}
+                  className="bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-xl text-xs font-semibold transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

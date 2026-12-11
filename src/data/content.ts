@@ -1,3 +1,7 @@
+import greenhouseExpansionImg from '../assets/images/greenhouse_expansion_abia_1796997006991.jpg';
+import nurseryProductionImg from '../assets/images/nursery_production_management_1796999530134.jpg';
+import commercialAgribusinessImg from '../assets/images/commercial_agribusiness_harvest_1797006809478.jpg';
+
 export interface Project {
   id: string;
   title: string;
@@ -9,6 +13,7 @@ export interface Project {
   workUndertaken: string[];
   results: string[];
   image: string;
+  imagePosition?: string;
 }
 
 export interface Article {
@@ -29,7 +34,10 @@ export interface Book {
   subtitle: string;
   year: string;
   description: string;
+  fullCopy?: string;
   coverImage: string;
+  coverFit?: 'cover' | 'contain';
+  orderUrl?: string;
   highlights: string[];
 }
 
@@ -41,15 +49,15 @@ export const STATS = [
   { label: 'Women & Youth Empowered', value: '1,000+' },
   { label: 'Agribusinesses Advised', value: '50+' },
   { label: 'LinkedIn Professional Network', value: '18K+' },
-  { label: 'Published Agribusiness Books', value: '4' },
+  { label: 'Published Agribusiness Books', value: '8' },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'greenhouse-expansion-ogun',
+    id: 'greenhouse-expansion-abia',
     title: 'High-Tech Greenhouse Vegetable Expansion',
     category: 'Greenhouse Projects',
-    location: 'Ogun State, Nigeria',
+    location: 'Abia State, Nigeria',
     overview: 'Designed and superintended a multi-span greenhouse complex optimized for high-yield bell pepper and tomato production under controlled microclimates.',
     challenge: 'High incidence of soil-borne pathogens and unpredictable rainfall patterns causing heavy post-harvest losses and depressed yields during wet seasons.',
     technicalApproach: 'Implemented automated drip fertigation systems, coco-coir soilless substrates, and strict Integrated Pest Management (IPM) protocols combined with climate-smart shading.',
@@ -64,13 +72,35 @@ export const PROJECTS: Project[] = [
       'Reduced water and fertilizer wastage by 45% via precision fertigation.',
       'Eliminated 90% of soil-borne disease incidence through soilless substrate transition.'
     ],
-    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1000'
+    image: greenhouseExpansionImg
+  },
+  {
+    id: 'nursery-production-management',
+    title: 'Nursery Production & Management',
+    category: 'Agricultural Projects',
+    location: 'Abia State, Nigeria',
+    overview: 'Established and managed a high-precision protected vegetable nursery system producing uniform, vigorous, disease-free bell pepper and tomato seedlings for commercial greenhouse and open-field transplantation.',
+    challenge: 'High seedling mortality, damping-off fungal infections, uneven germination rates, and transplant shock caused by unsterilized nursery soils and inconsistent moisture control.',
+    technicalApproach: 'Transitioned propagation entirely to multi-cell seedling trays filled with sterile coco-coir and peat-based media on raised nursery benches under insect-proof netting, paired with staged fertigation and hardening-off schedules.',
+    workUndertaken: [
+      'Designed raised nursery bench layouts to improve airflow, drainage, and sanitation.',
+      'Standardized substrate sterilization, EC/pH conditioning, and precision seed sowing depth protocols.',
+      'Implemented balanced seedling nutrition and preventive biological pest & disease management.',
+      'Trained nursery attendants on moisture regulation, seedling grading, and pre-transplant hardening-off.'
+    ],
+    results: [
+      'Achieved 95%+ uniform seed germination and robust root-plug formation.',
+      'Cut pre-transplant damping-off and seedling losses to under 3%.',
+      'Delivered vigorous, transplant-ready seedlings that shortened field establishment time by 10 days.'
+    ],
+    image: nurseryProductionImg,
+    imagePosition: 'object-[center_25%]'
   },
   {
     id: 'commercial-agribusiness-restructuring',
     title: 'Commercial Agribusiness Value Chain Restructuring',
     category: 'Agribusiness Consulting',
-    location: 'Lagos & Oyo State',
+    location: 'Aba, Abia State',
     overview: 'Revitalized an underperforming integrated agricultural enterprise by introducing modern financial tracking, input optimization, and direct-to-market distribution models.',
     challenge: 'Soaring operational overhead, high post-harvest decay rates, and poor profit margins despite robust physical crop production.',
     technicalApproach: 'Conducted comprehensive audit of farm unit economics, restructured supply chain logistics, and forged institutional buyer off-take agreements.',
@@ -84,19 +114,20 @@ export const PROJECTS: Project[] = [
       'Reduced post-harvest losses from 25% down to under 4%.',
       'Secured stable institutional market access for 50+ smallholder outgrowers.'
     ],
-    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=1000'
+    image: commercialAgribusinessImg,
+    imagePosition: 'object-[center_30%]'
   },
   {
-    id: 'youth-agripreneurship-masterclass',
-    title: 'Agripreneurship & Wealth Creation Bootcamp',
+    id: 'agribusiness-thinking-institute',
+    title: 'Agribusiness Thinking Institute',
     category: 'Training & Mentorship',
-    location: 'Pan-African Virtual & Hybrid',
-    overview: 'A flagship capacity-building initiative equipping young agronomists and agripreneurs with practical skills in crop science, farm economics, and digital marketing.',
+    location: 'Global Virtual Initiative',
+    overview: 'A flagship capacity-building initiative called Agribusiness Thinking Institute for equipping young agronomists, agripreneurs, and agricultural undergraduates and graduates with practical skills in crop science, farm economics, agricultural opportunities, and wealth through agriculture.',
     challenge: 'Lack of practical, bankable agricultural skills among agricultural graduates leading to low venture survival rates.',
-    technicalApproach: 'Blended rigorous agrotechnical training with hands-on business modeling, capital acquisition strategies, and mentorship circles.',
+    technicalApproach: 'Blended rigorous agrotechnical training with hands-on business modeling, capital acquisition strategies, and virtual mentorship circles.',
     workUndertaken: [
       'Developed 12-module comprehensive agribusiness curriculum.',
-      'Hosted intensive live masterclasses and greenhouse field practicums.',
+      'Hosted intensive live virtual masterclasses and practical agribusiness strategy sessions.',
       'Created seed-grant pitching competitions for top graduate ventures.'
     ],
     results: [
@@ -104,7 +135,8 @@ export const PROJECTS: Project[] = [
       'Launched 24 viable youth-led agribusiness startups across West Africa.',
       'Awarded $15,000 in aggregate micro-grants to outstanding trainees.'
     ],
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1000'
+    image: `${import.meta.env.BASE_URL}assets/aistudio/p10_b9459363.jfif`,
+    imagePosition: 'object-[center_40%]'
   },
   {
     id: 'bank-of-a-woman-initiative',
@@ -188,22 +220,50 @@ As an agronomist and purpose advocate, I have learned that true fulfillment come
 
 export const BOOKS: Book[] = [
   {
-    id: 'the-agripreneur-blueprint',
-    title: 'The Agripreneur Blueprint',
-    subtitle: 'From Dirt to Dollars: Building a Profitable Agricultural Enterprise',
-    year: '2024',
-    description: 'A comprehensive handbook for modern farmers and agricultural investors looking to transition from subsistence farming to high-margin commercial agribusiness.',
-    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800',
-    highlights: ['Farm unit economics', 'Greenhouse setup guides', 'Off-take contract negotiations', 'Risk mitigation strategies']
+    id: 'agricultural-content-monetization-blueprint',
+    title: 'Agricultural Content Monetization Blueprint',
+    subtitle: 'Turn Agricultural Knowledge and Content into Income-Producing Offers',
+    year: '2025',
+    description: 'Stop creating agricultural content without a commercial pathway. Learn how to transform your agronomic expertise into intellectual property, structured digital products, consulting offers, and predictable revenue.',
+    fullCopy: `You already know something valuable. Whether you are a farmer, agronomist, agricultural consultant, educator, researcher, writer, coach, agribusiness owner, or policy maker, your years of hands-on agricultural experience hold real market value.
+
+Yet too many agricultural professionals educate hundreds of people, publish insightful posts, and attract thousands of views without a clear pathway from knowledge to revenue. Creating agricultural content is not the same as monetizing agricultural expertise.
+
+The Agricultural Content Monetization Blueprint closes that gap. Going far beyond chasing followers or posting daily and hoping someone buys, this practical guide shows you the economics of your expertise—helping you position, package, distribute, and monetize what you already know as a commercial asset.
+
+Because your agricultural knowledge can do more than sit in your head: your experience can become a framework, your framework can become intellectual property, your intellectual property can become an offer, and your offer can become a sustainable revenue stream.`,
+    coverImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_wwv1nawwv1nawwv1__1__1a7ce176.jpeg`,
+    orderUrl: 'https://selar.com/78w4k6886e',
+    highlights: [
+      'Identify the high-value agricultural knowledge & expertise you can monetize',
+      'Position yourself around a problem people actively pay to solve',
+      'Create authority-building content instead of chasing vanity engagement',
+      'Turn field experience into structured frameworks & intellectual property',
+      'Package knowledge into guides, templates, courses, toolkits & workshops',
+      'Connect your content to a clear commercial pathway without reinventing the wheel',
+      'Build a content ecosystem supporting products, consulting & training'
+    ]
   },
   {
-    id: 'greenhouse-mastery-handbook',
-    title: 'Greenhouse Mastery',
-    subtitle: 'Advanced Protected Agriculture & Fertigation Protocols',
-    year: '2023',
-    description: 'An authoritative technical guide on tropical greenhouse design, microclimate regulation, soilless cultivation, and precise nutrient management.',
-    coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=800',
-    highlights: ['Drip irrigation design', 'EC and pH calibration', 'Disease & pest prevention', 'Yield optimization formulas']
+    id: 'wealth-pathways-in-agriculture',
+    title: 'Wealth Pathways in Agriculture & Agribusiness',
+    subtitle: 'Discover the Untapped Wealth Pathways in Agriculture—Beyond Just Farming',
+    year: '2025',
+    description: 'A practical roadmap to turning agriculture into a sustainable wealth pathway—whether you own land, capital, or a farm or not. Discover 7+ high-margin opportunities across the agricultural value chain.',
+    fullCopy: `Are you tired of hearing "agriculture is the backbone of the economy" without knowing how to actually profit from it? Agriculture is no longer just farming—it is one of the most profitable wealth-building industries of our time. Yet while many people talk about opportunities, very few know where the real money is, how to access it, and how to build sustainable income from it.
+
+This practical, jargon-free roadmap shows you how to discover, enter, and profit from the agricultural value chain—whether you currently have land, capital, experience, or not. If you have ever asked, "How do I make money in agriculture without getting stuck in poverty farming?"—this book is your answer.
+
+Get ready to see agriculture not as a single lane, but as an entire ecosystem of wealth—giving young people, career professionals, investors, and aspiring agripreneurs the clarity, strategy, and confidence to position for the next wave of agricultural wealth.`,
+    coverImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_dozf0tdozf0tdozf__1__738c7a91.jpeg`,
+    orderUrl: 'https://selar.com/l7r9151169',
+    highlights: [
+      'The difference between farming and agribusiness—and why most farmers stay broke',
+      'The 7+ wealth pathways in agriculture, from production to agritech, logistics & recycling',
+      'How service providers, input suppliers, processors, consultants & creators out-earn traditional farming',
+      'Practical steps and action plans to choose your ideal entry point based on skills, resources & location',
+      'Real-world strategies on branding, value addition & building a sustainable wealth pathway plan'
+    ]
   },
   {
     id: 'rooted-in-purpose',

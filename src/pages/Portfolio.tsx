@@ -74,7 +74,8 @@ export default function Portfolio() {
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover ${project.imagePosition || 'object-center'} group-hover:scale-105 transition-transform duration-500 opacity-90`}
                 />
                 <div className="absolute top-4 left-4">
                   <span className="bg-[#121212] text-[#D4AF37] text-xs font-semibold px-3 py-1 rounded-full shadow border border-[#D4AF37]/30">
@@ -121,11 +122,12 @@ export default function Portfolio() {
               <X className="w-6 h-6" />
             </button>
 
-            <div className="relative h-72">
+            <div className="relative h-72 overflow-hidden">
               <img 
                 src={activeProject.image} 
                 alt={activeProject.title} 
-                className="w-full h-full object-cover opacity-90"
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover ${activeProject.imagePosition || 'object-center'} opacity-90`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#18181B] via-transparent to-transparent flex items-end p-6">
                 <div>

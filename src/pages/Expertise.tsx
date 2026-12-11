@@ -161,7 +161,7 @@ export default function Expertise() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-semibold text-sm text-white">Authorial Publications (4 Books)</h4>
+                  <h4 className="font-semibold text-sm text-white">Authorial Publications (8 Books)</h4>
                   <p className="text-xs text-zinc-400">Authoritative guides on greenhouse mastery, agripreneurship, and personal purpose.</p>
                 </div>
               </div>
