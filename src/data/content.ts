@@ -1,6 +1,8 @@
 import greenhouseExpansionImg from '../assets/images/greenhouse_expansion_abia_1796997006991.jpg';
 import nurseryProductionImg from '../assets/images/nursery_production_management_1796999530134.jpg';
 import commercialAgribusinessImg from '../assets/images/commercial_agribusiness_harvest_1797006809478.jpg';
+import monetizationBlueprintVerticalImg from '../assets/images/monetization_blueprint_vertical_1797021793034.jpg';
+import wealthPathwaysVerticalImg from '../assets/images/wealth_pathways_vertical_1797021794929.jpg';
 
 export interface Project {
   id: string;
@@ -36,6 +38,7 @@ export interface Book {
   description: string;
   fullCopy?: string;
   coverImage: string;
+  modalCoverImage?: string;
   coverFit?: 'cover' | 'contain';
   orderUrl?: string;
   highlights: string[];
@@ -233,6 +236,7 @@ The Agricultural Content Monetization Blueprint closes that gap. Going far beyon
 
 Because your agricultural knowledge can do more than sit in your head: your experience can become a framework, your framework can become intellectual property, your intellectual property can become an offer, and your offer can become a sustainable revenue stream.`,
     coverImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_wwv1nawwv1nawwv1__1__1a7ce176.jpeg`,
+    modalCoverImage: monetizationBlueprintVerticalImg,
     orderUrl: 'https://selar.com/78w4k6886e',
     highlights: [
       'Identify the high-value agricultural knowledge & expertise you can monetize',
@@ -256,6 +260,7 @@ This practical, jargon-free roadmap shows you how to discover, enter, and profit
 
 Get ready to see agriculture not as a single lane, but as an entire ecosystem of wealth—giving young people, career professionals, investors, and aspiring agripreneurs the clarity, strategy, and confidence to position for the next wave of agricultural wealth.`,
     coverImage: `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_dozf0tdozf0tdozf__1__738c7a91.jpeg`,
+    modalCoverImage: wealthPathwaysVerticalImg,
     orderUrl: 'https://selar.com/l7r9151169',
     highlights: [
       'The difference between farming and agribusiness—and why most farmers stay broke',

@@ -280,7 +280,13 @@ export default function Insights() {
                 src={activeBook.coverImage} 
                 alt={activeBook.title} 
                 referrerPolicy="no-referrer"
-                className={`w-full h-full ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
+                className={`w-full h-full md:hidden ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
+              />
+              <img 
+                src={activeBook.modalCoverImage || activeBook.coverImage} 
+                alt={activeBook.title} 
+                referrerPolicy="no-referrer"
+                className={`hidden md:block w-full h-full ${activeBook.coverFit === 'contain' ? 'object-contain object-center max-h-80' : 'object-cover object-center'}`}
               />
             </div>
 
